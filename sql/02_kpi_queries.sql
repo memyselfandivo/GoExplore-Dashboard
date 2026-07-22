@@ -1,30 +1,30 @@
 -- =============================================================================
--- GoExplore – KPI Queries für das CEO Dashboard
--- WBS Data Science Weiterbildung | Projekt: CEO Dashboard
+-- GoExplore – KPI Queries for the CEO Dashboard
+-- WBS Data Science Program | Project: CEO Dashboard
 -- =============================================================================
--- Projekt: g-dai-8-goexplore-500509
+-- Project: g-dai-8-goexplore-500509
 -- Dataset: GoExplore
--- Tabellen:
---   Daily_sales  – 149.258 Zeilen, Transaktionsdaten 2015–2018
---                  enthält bereits: Country, Revenue, Gross_Margin,
+-- Tables:
+--   Daily_sales  – 149,258 rows, transaction data 2015–2018
+--                  already contains: Country, Revenue, Gross_Margin,
 --                  Product_Line, Store_Group, Order_ID, Month
---   v_Retailers  – View auf Retailers mit korrekten Spaltennamen
---   Products     – 275 Zeilen, Produkt-Stammdaten
---   Methods      – 12 Zeilen, Bestellmethoden
+--   v_Retailers  – view on Retailers with correct column names
+--   Products     – 275 rows, product master data
+--   Methods      – 12 rows, order methods
 -- =============================================================================
 
 
 -- =============================================================================
--- KPI 1 – MONATLICHER UMSATZ NACH LAND (inkl. Gesamtumsatz-Linie)
--- Zeigt: Revenue pro Monat pro Land + Gesamtumsatz → Liniendiagramm
+-- KPI 1 – MONTHLY REVENUE BY COUNTRY (incl. total revenue line)
+-- Shows: revenue per month per country + total revenue → line chart
 --
--- UNION ALL kombiniert zwei Queries zu einer Ergebnistabelle:
---   Teil 1: eine Zeile pro Monat × Land (für Länder-Linien)
---   Teil 2: eine Zeile pro Monat mit Country = 'Total' (für Gesamtlinie)
--- Looker Studio zeichnet dann automatisch 4 Linien (3 Länder + Total)
+-- UNION ALL combines two queries into one result table:
+--   Part 1: one row per month × country (for country lines)
+--   Part 2: one row per month with Country = 'Total' (for the total line)
+-- Looker Studio then automatically draws 4 lines (3 countries + Total)
 -- =============================================================================
 
--- Teil 1: Revenue pro Monat und Land
+-- Part 1: Revenue per month and country
 SELECT
     Month,
     Country,
@@ -35,7 +35,7 @@ GROUP BY Month, Country
 
 UNION ALL
 
--- Teil 2: Gesamtumsatz pro Monat (alle Länder zusammen)
+-- Part 2: Total revenue per month (all countries combined)
 SELECT
     Month,
     'Total'                AS Country,
@@ -46,8 +46,8 @@ GROUP BY Month
 ORDER BY Month, total_revenue DESC;
 
 
--- Hilfstabelle: Länder nach Gesamtumsatz sortiert
--- (um Top-3-Länder für das Dashboard zu bestimmen)
+-- Helper table: countries sorted by total revenue
+-- (to determine the top 3 countries for the dashboard)
 SELECT
     Country,
     ROUND(SUM(Revenue), 2) AS total_revenue
@@ -58,10 +58,10 @@ ORDER BY total_revenue DESC;
 
 
 -- =============================================================================
--- KPI 2 – BRUTTOMARGE % NACH PRODUKTLINIE
--- Zeigt: Gross Margin % je Produktlinie → Balkendiagramm
--- Gross Margin %: SUM(Gross_Margin) / SUM(Revenue) – gewichtet nach Umsatz
--- Hinweis: Mountaineering Equipment erst ab Januar 2016 im Sortiment
+-- KPI 2 – GROSS MARGIN % BY PRODUCT LINE
+-- Shows: gross margin % per product line → bar chart
+-- Gross Margin %: SUM(Gross_Margin) / SUM(Revenue) – weighted by revenue
+-- Note: Mountaineering Equipment only in the lineup starting January 2016
 -- =============================================================================
 
 SELECT
@@ -76,14 +76,14 @@ ORDER BY gross_margin_pct DESC;
 
 
 -- =============================================================================
--- KPI 3 – AVERAGE ORDER VALUE (AOV) NACH STORE GROUP
--- Zeigt: AOV für General / Specialty / Direct Marketing → Balkendiagramm
+-- KPI 3 – AVERAGE ORDER VALUE (AOV) BY STORE GROUP
+-- Shows: AOV for General / Specialty / Direct Marketing → bar chart
 --
--- Order_ID ist bereits in Daily_sales vorhanden (als Proxy berechnet in
--- Google Sheets: Retailer_Code + Datum + Order_method_code)
+-- Order_ID already exists in Daily_sales (calculated as a proxy in
+-- Google Sheets: Retailer_Code + Date + Order_method_code)
 --
--- Vorgehen: Subquery fasst zuerst alle Zeilen pro Bestellung zusammen,
--- dann berechnen wir den Durchschnitt pro Store Group.
+-- Approach: subquery first aggregates all rows per order,
+-- then we calculate the average per store group.
 -- =============================================================================
 
 SELECT
@@ -104,8 +104,8 @@ GROUP BY Store_Group
 ORDER BY avg_order_value DESC;
 
 
--- Detailansicht für Head of Retailer Connections:
--- AOV + Orders pro Store + Avg. Product Price nach Store Type
+-- Detail view for the Head of Retailer Connections:
+-- AOV + orders per store + avg. product price by store type
 SELECT
     Store_Group,
     COUNT(DISTINCT Retailer_Code)                               AS retailer_count,
@@ -120,11 +120,11 @@ ORDER BY avg_order_value DESC;
 
 
 -- =============================================================================
--- KPI 4 – RETAILER COUNT & REVENUE NACH LAND
--- Zeigt: Retailer Count + Revenue je Land → beide als Balken (gruppiert)
--- Zwei Y-Achsen nötig da die Wertebereiche stark unterschiedlich sind
--- (Retailer Count: 0–125 | Revenue: 0–200 Mio.)
--- Startet von v_Retailers damit alle Länder erscheinen, auch ohne Umsatz
+-- KPI 4 – RETAILER COUNT & REVENUE BY COUNTRY
+-- Shows: retailer count + revenue per country → both as grouped bars
+-- Two Y-axes needed since the value ranges differ a lot
+-- (Retailer Count: 0–125 | Revenue: 0–200M)
+-- Starts from v_Retailers so all countries appear, even without revenue
 -- =============================================================================
 
 SELECT

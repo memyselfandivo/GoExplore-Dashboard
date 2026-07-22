@@ -1,9 +1,9 @@
-# SQL – meine Vorbereitungs-Queries
+# SQL – my prep queries
 
-Diese Dateien zeigen meine Datenvorbereitung und KPI-Herleitung in BigQuery: Exploration des Rohdatensatzes, Berechnung der KPIs (Umsatz, Marge, AOV, Retailer-Kennzahlen) und eine finale breite View als Datenquellen-Vorschlag.
+These files show my data preparation and KPI derivation in BigQuery: exploring the raw dataset, calculating the KPIs (revenue, margin, AOV, retailer metrics), and a final wide view as a data source proposal.
 
-Das ist meine Grundlage, die ich für den Dashboard-Bau geliefert habe – das finale Looker-Studio-Dashboard hat Steven zusammengesetzt, teils mit eigenen Queries. Diese Dateien sind also nicht 1:1 die Production-Queries hinter jedem einzelnen Chart, sondern meine Vorarbeit und KPI-Überlegungen.
+This is the groundwork I delivered for the dashboard build – the final Looker Studio dashboard was assembled by Steven, partly with his own queries. So these files aren't a 1:1 match of the production queries behind every single chart, but rather my prep work and KPI reasoning.
 
-- `01_exploration.sql` – erste Erkundung des Datensatzes (Umsatz/Retailer pro Land, Marge pro Produktlinie) + Views für Connected Sheets
-- `02_kpi_queries.sql` – die vier KPI-Berechnungen (Umsatz nach Land/Monat, Marge % nach Produktlinie, AOV nach Store-Typ, Retailer-Count nach Land)
-- `03_wide_format_view.sql` – finale breite View, die alle Tabellen für Looker Studio zusammenführt
+- `01_exploration.sql` – initial exploration of the dataset (revenue/retailers by country, margin by product line) + views for Connected Sheets
+- `02_kpi_queries.sql` – the four KPI calculations (revenue by country/month, margin % by product line, AOV by store type, retailer count by country)
+- `03_wide_format_view.sql` – final wide view that combines all tables for Looker Studio

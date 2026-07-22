@@ -1,73 +1,73 @@
 # GoExplore – CEO Dashboard
 
-Projekt aus meiner Data-Science-Weiterbildung bei der WBS. Ausgangspunkt: ein Excel-Spreadsheet mit Rohdaten von GoExplore, einem fiktiven B2B-Unternehmen für Outdoor- und Sportequipment (Vertrieb über Webshops und Händler in 21 Ländern, keine eigene Produktion). Keine KPIs, keine Vorgaben – der Auftrag war schlicht "Go fix it".
+Project from my Data Science further education at WBS. Starting point: an Excel spreadsheet with raw data from GoExplore, a fictional B2B company selling outdoor and sports equipment (distributed through webshops and retailers in 21 countries, no own production). No KPIs, no requirements – the brief was simply "Go fix it."
 
-![Dashboard Übersicht](assets/screenshots/dashboard-overview.png)
+![Dashboard Overview](assets/screenshots/dashboard-overview.png)
 
-Der Fokus lag auf dem Dashboard selbst: aus den Rohdaten sinnvolle KPIs ableiten und die Daten so darstellen, dass ein CEO damit Entscheidungen treffen kann. Das war ein Gruppenprojekt mit meinem Kollegen Steven. Ich habe die Daten in Google Sheets exploriert, die KPIs hergeleitet und alles nach BigQuery überführt; Steven hat parallel in Excel gearbeitet (da ist er deutlich stärker als ich) und meine Arbeit für sein System angepasst. Das Dashboard in Looker Studio haben wir dann gemeinsam gestaltet. Details zur Feldableitung stehen in [`docs/GoExplore_Zusammenfassung.md`](docs/GoExplore_Zusammenfassung.md).
+The focus was on the dashboard itself: deriving meaningful KPIs from the raw data and presenting them so a CEO can make decisions with them. This was a group project with my colleague Steven. I explored the data in Google Sheets, derived the KPIs, and moved everything into BigQuery; Steven worked in Excel in parallel (he's a lot stronger there than I am) and adapted my work for his system. We then designed the dashboard in Looker Studio together. Details on the field derivation are in [`docs/GoExplore_Summary.md`](docs/GoExplore_Summary.md).
 
-## KPIs im Dashboard
+## KPIs in the Dashboard
 
-| KPI | Wert |
+| KPI | Value |
 |---|---|
-| Gesamtumsatz | $1,25 Mrd. |
-| Bruttogewinn | 527,73 Mio. |
-| Bruttomarge | 42,17 % |
-| Verkaufte Einheiten | 19,8 Mio. |
-| Aktive Händler | 289 |
-| Ø Umsatz je Händler | 4,3 Mio. |
+| Total Revenue | $1.25B |
+| Gross Profit | $527.73M |
+| Gross Margin | 42.17% |
+| Units Sold | 19.8M |
+| Active Retailers | 289 |
+| Avg. Revenue per Retailer | $4.3M |
 
-Weitere abgeleitete KPIs: monatliches Umsatzwachstum nach Land, Bruttomarge % nach Produktlinie, Average Order Value nach Store-Typ (General vs. Specialty), Umsatz- und Absatzverteilung nach Verkaufskanal.
+Further derived KPIs: monthly revenue growth by country, gross margin % by product line, average order value by store type (General vs. Specialty), revenue and sales distribution by order channel.
 
-## Dashboard-Ansichten
+## Dashboard Views
 
-**Seite 1 – Management-Übersicht** (Screenshot oben): Top-10-Händler, Umsatz nach Kategorie, Rabatt- vs. Normalpreis, Umsatz nach Land.
+**Page 1 – Management Overview** (screenshot above): top 10 retailers, revenue by category, discounted vs. list price, revenue by country.
 
-**Seite 2 – Filter Board:** die gleichen Kennzahlen, aber interaktiv nach Zeitraum und Land filterbar.
+**Page 2 – Filter Board:** the same metrics, but interactively filterable by time period and country.
 
 ![Filter Board](assets/screenshots/filterboard-overview.png)
 
-Länder- und Zeitraum-Filter lassen sich kombinieren, Charts und KPIs aktualisieren sich live:
+Country and time period filters can be combined, with charts and KPIs updating live:
 
-![Länderauswahl](assets/screenshots/filterboard-country-select.png)
-![Zeitraumauswahl](assets/screenshots/filterboard-date-select.png)
+![Country selection](assets/screenshots/filterboard-country-select.png)
+![Date range selection](assets/screenshots/filterboard-date-select.png)
 
-Gefiltertes Ergebnis für USA, UK und Deutschland im Jahr 2017:
+Filtered result for the US, UK, and Germany in 2017:
 
-![Gefiltertes Ergebnis](assets/screenshots/filterboard-filtered.png)
+![Filtered result](assets/screenshots/filterboard-filtered.png)
 
-## Wichtigste Erkenntnisse
+## Key Findings
 
-- Personal Accessories und Camping Equipment tragen zusammen über 55 % des Umsatzes.
-- USA ist mit deutlichem Abstand der größte Markt, gefolgt von UK und Deutschland.
-- Web ist der dominante Verkaufskanal, deutlich vor Telefon und sonstigen Kanälen.
-- Bruttomargen liegen je nach Produktlinie zwischen ca. 37–60 % (reine Produktmarge, ohne Logistik-/Lagerkosten).
+- Personal Accessories and Camping Equipment together account for over 55% of revenue.
+- The US is by far the largest market, followed by the UK and Germany.
+- Web is the dominant sales channel, well ahead of phone and other channels.
+- Gross margins range from roughly 37–60% depending on product line (pure product margin, excluding logistics/warehousing costs).
 
-## Was ich persönlich interessant fand
+## What I Personally Found Interesting
 
-- Korea hat vergleichsweise wenige Händler, aber sehr profitable – ein gutes Beispiel dafür, dass Menge und Profitabilität zwei unterschiedliche Geschichten erzählen können.
-- Es gibt keine echte Order-ID im Datensatz. Ich habe eine Proxy-Lösung gebaut (Retailer-Code + Datum + Bestellkanal), um trotzdem einzelne Bestellungen zählen zu können – darauf bin ich ziemlich stolz.
-- Der Umstieg von Google Sheets nach BigQuery, um die Daten aufzubereiten, lief überraschend unkompliziert.
+- Korea has relatively few retailers, but very profitable ones – a good example of how volume and profitability can tell two different stories.
+- There's no real order ID in the dataset. I built a proxy solution (retailer code + date + order channel) to still be able to count individual orders – I'm pretty proud of that one.
+- Moving the data prep from Google Sheets to BigQuery went surprisingly smoothly.
 
-## Repo-Struktur
+## Repo Structure
 
 ```
-├── README.md                      ← diese Datei (Überblick + Screenshots)
-├── assets/screenshots/            ← Bilder fürs README (PNG, werden auf GitHub direkt gerendert)
-├── reports/                       ← volle PDF-Exports des Dashboards (Looker Studio löscht Daten nach 3 Monaten im Free-Plan)
-├── data/                          ← Ausgangs-Spreadsheet (GoExplore.xlsx)
-├── sql/                           ← meine Vorbereitungs-Queries (Exploration, KPIs) – siehe sql/README.md
-└── docs/                          ← Methodik-Dokumentation (Feldableitungen, KPI-Herleitung)
+├── README.md                      ← this file (overview + screenshots)
+├── assets/screenshots/            ← images for the README (PNG, rendered directly on GitHub)
+├── reports/                       ← full PDF exports of the dashboard (Looker Studio's free tier drops live data after 3 months)
+├── data/                          ← source spreadsheet (GoExplore.xlsx)
+├── sql/                           ← my prep queries (exploration, KPIs) – see sql/README.md
+└── docs/                          ← methodology documentation (field derivation, KPI logic)
 ```
 
-**Warum Screenshots im README und PDFs im Repo-Ordner:** GitHub rendert PNG/JPG-Bilder direkt in der README-Vorschau – das macht das Projekt auf den ersten Blick greifbar. PDFs werden in der README-Vorschau nicht inline angezeigt, sondern nur als Datei-Link – deshalb liegen sie als vollständige, downloadbare Dashboard-Exporte in `reports/`, chronologisch benannt (z. B. `GoExplore_Bericht_2026-07.pdf`), damit der Verlauf über die Projektlaufzeit nachvollziehbar bleibt, auch nachdem die Live-Daten in Looker Studio abgelaufen sind.
+**Why screenshots in the README and PDFs in the repo folder:** GitHub renders PNG/JPG images directly in the README preview – that makes the project tangible at a glance. PDFs aren't shown inline in the README preview, only as a file link – so they live as full, downloadable dashboard exports in `reports/`, named chronologically (e.g. `GoExplore_Report_2026-07.pdf`), so the history stays traceable over the project's lifetime, even after the live data in Looker Studio has expired.
 
-## Einschränkungen
+## Limitations
 
-- Looker Studio läuft im kostenlosen Plan – Live-Datenverbindung wird nach ca. 3 Monaten inaktiv, daher PDF/Screenshot-Archivierung als Ersatz für einen Live-Link.
-- Keine Rückgabe-/Reklamationsdaten vorhanden → kein Return-Rate-KPI.
-- Reine B2B-Handelsdaten (Retailer), keine Endkundendaten.
+- Looker Studio runs on the free plan – the live data connection goes stale after about 3 months, hence the PDF/screenshot archive as a substitute for a live link.
+- No returns/refunds data available → no return-rate KPI.
+- Pure B2B trade data (retailers), no end-customer data.
 
 ---
 
-Ivo & Steven Schlicht · WBS Data-Science-Weiterbildung · Tools: Google Sheets, BigQuery, Looker Studio
+Ivo & Steven Schlicht · WBS Data Science further education · Tools: Google Sheets, BigQuery, Looker Studio

@@ -1,17 +1,17 @@
 -- =============================================================================
 -- GoExplore – Exploratory Queries
--- WBS Data Science Weiterbildung | Projekt: CEO Dashboard
+-- WBS Data Science Program | Project: CEO Dashboard
 -- =============================================================================
--- Erste Erkundung des Datensatzes, bevor die KPI-Berechnungen gebaut wurden.
--- Ziel: verstehen was in den Tabellen steckt und ob die Joins funktionieren.
+-- Initial exploration of the dataset, before building the KPI calculations.
+-- Goal: understand what's in the tables and whether the joins work.
 --
--- Daily_sales enthält bereits alle berechneten Felder aus Google Sheets:
+-- Daily_sales already contains all calculated fields from Google Sheets:
 -- Country, Revenue, Gross_Margin, Product_Line, Store_Group, Order_ID, Month
--- Für KPI 1–3 sind daher keine JOINs nötig.
+-- No JOINs needed for KPI 1–3.
 -- =============================================================================
 
 
--- Wie viele Retailer gibt es pro Land?
+-- How many retailers are there per country?
 SELECT
     Country,
     COUNT(Retailer_Code) AS retailer_count
@@ -20,7 +20,7 @@ GROUP BY Country
 ORDER BY retailer_count DESC;
 
 
--- Wie viel Umsatz wurde pro Land gemacht?
+-- How much revenue was made per country?
 SELECT
     Country,
     ROUND(SUM(Revenue), 2) AS total_revenue
@@ -29,7 +29,7 @@ GROUP BY Country
 ORDER BY total_revenue DESC;
 
 
--- Wie viel Umsatz wurde pro Produktlinie gemacht?
+-- How much revenue was made per product line?
 SELECT
     Product_Line,
     ROUND(SUM(Revenue), 2) AS total_revenue
@@ -38,7 +38,7 @@ GROUP BY Product_Line
 ORDER BY total_revenue DESC;
 
 
--- Wie ist die Bruttomarge pro Produktlinie?
+-- What's the gross margin per product line?
 SELECT
     Product_Line,
     ROUND(SUM(Gross_Margin), 2) AS total_gross_margin
@@ -47,7 +47,7 @@ GROUP BY Product_Line
 ORDER BY total_gross_margin DESC;
 
 
--- Wie viele Bestellungen kamen über welchen Kanal rein?
+-- How many orders came in through which channel?
 SELECT
     Order_Method,
     COUNT(Order_method_code) AS order_count
@@ -56,7 +56,7 @@ GROUP BY Order_Method
 ORDER BY order_count DESC;
 
 
--- Wie viel Umsatz wurde pro Store Group gemacht?
+-- How much revenue was made per store group?
 SELECT
     Store_Group,
     ROUND(SUM(Revenue), 2) AS total_revenue
@@ -65,7 +65,7 @@ GROUP BY Store_Group
 ORDER BY total_revenue DESC;
 
 
--- Wie viel Umsatz wurde pro Monat gemacht?
+-- How much revenue was made per month?
 SELECT
     Month,
     ROUND(SUM(Revenue), 2) AS total_revenue
@@ -75,12 +75,12 @@ ORDER BY Month;
 
 
 -- =============================================================================
--- VIEWS – für Connected Sheets in Google Sheets
--- Eine View speichert einen Query unter einem Namen, so dass Looker Studio
--- oder Google Sheets (Connected Sheets) direkt darauf zugreifen kann.
+-- VIEWS – for Connected Sheets in Google Sheets
+-- A view saves a query under a name so that Looker Studio
+-- or Google Sheets (Connected Sheets) can access it directly.
 -- =============================================================================
 
--- View: Umsatz pro Land und Monat
+-- View: Revenue per country and month
 CREATE OR REPLACE VIEW `g-dai-8-goexplore-500509.GoExplore.v_revenue_p_country` AS
 SELECT
     Month,
@@ -90,7 +90,7 @@ FROM `g-dai-8-goexplore-500509.GoExplore.Daily_sales`
 GROUP BY Month, Country;
 
 
--- View: Bruttomarge pro Produktlinie
+-- View: Gross margin per product line
 CREATE OR REPLACE VIEW `g-dai-8-goexplore-500509.GoExplore.v_gross_margin_p_productline` AS
 SELECT
     Product_Line,
@@ -100,7 +100,7 @@ FROM `g-dai-8-goexplore-500509.GoExplore.Daily_sales`
 GROUP BY Product_Line;
 
 
--- View: Revenue pro Store Group
+-- View: Revenue per store group
 CREATE OR REPLACE VIEW `g-dai-8-goexplore-500509.GoExplore.v_revenue_p_store_group` AS
 SELECT
     Store_Group,
@@ -110,7 +110,7 @@ WHERE Store_Group IS NOT NULL
 GROUP BY Store_Group;
 
 
--- View: Retailer Count und Umsatz pro Land
+-- View: Retailer count and revenue per country
 CREATE OR REPLACE VIEW `g-dai-8-goexplore-500509.GoExplore.v_retailer_p_country` AS
 SELECT
     r.Country,

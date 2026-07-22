@@ -1,19 +1,19 @@
 -- =============================================================================
--- GoExplore – Wide Format Table für Looker Studio Dashboard
--- WBS Data Science Weiterbildung | Projekt: CEO Dashboard
+-- GoExplore – Wide Format Table for Looker Studio Dashboard
+-- WBS Data Science Program | Project: CEO Dashboard
 -- =============================================================================
--- Diese Tabelle dient als einzige Datenquelle für alle Charts in Looker Studio.
--- Sie kombiniert alle relevanten Felder aus Daily_sales, v_Retailers und Products.
+-- This table serves as the single data source for all charts in Looker Studio.
+-- It combines all relevant fields from Daily_sales, v_Retailers, and Products.
 --
--- Als View speichern: Save → Save as View → "v_all_inclusive"
+-- Save as view: Save → Save as View → "v_all_inclusive"
 -- =============================================================================
 
 SELECT
-    -- Datum & Zeit
+    -- Date & time
     ds.Date,
     ds.Month,
 
-    -- Geografie
+    -- Geography
     ds.Country,
     CASE
         WHEN ds.Country IN ('Austria', 'Belgium', 'Denmark', 'Finland', 'France',
@@ -32,26 +32,26 @@ SELECT
     r.Type                                                     AS Store_Type,
     ds.Store_Group,
 
-    -- Produkt
+    -- Product
     ds.Product_number,
     p.Product                                                  AS Product,
     p.Product_brand                                            AS Product_brand,
     p.Product_type                                             AS Product_type,
     ds.Product_Line,
 
-    -- Bestelldetails
+    -- Order details
     ds.Order_ID,
     ds.Order_method_code,
     ds.Order_Method,
     ds.Quantity,
 
-    -- Preise & Kosten
+    -- Prices & costs
     ds.Unit_price,
     ds.Unit_sale_price,
     ds.Difference                                              AS Discount_amount,
     ds.Unit_Cost,
 
-    -- Finanzkennzahlen
+    -- Financial metrics
     ds.Revenue,
     ds.Gross_Margin,
     ROUND(ds.Gross_Margin / NULLIF(ds.Revenue, 0), 4)         AS Profit_margin
